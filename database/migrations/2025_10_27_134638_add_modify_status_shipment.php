@@ -1,0 +1,23 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+     public function up()
+{
+    DB::statement("ALTER TABLE shipments MODIFY status ENUM('pending','review','accepted','refused','request_updated') DEFAULT 'pending'");
+}
+
+public function down()
+{
+    DB::statement("ALTER TABLE shipments MODIFY status ENUM('pending','review','accepted','refused') DEFAULT 'pending'");
+}
+
+};
